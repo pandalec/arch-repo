@@ -1,0 +1,19 @@
+pkgname=gratui
+pkgver=0.2.4
+pkgrel=1
+pkgdesc="Terminal UI for Gradle tasks"
+arch=(aarch64)
+url="https://github.com/pandalec/gratui"
+license=(MIT)
+depends=(glibc)
+# binaries are already stripped in the release artifacts
+options=(!strip)
+source=("gratui-v0.2.4-linux-arm64.tar.gz")
+sha256sums=('71c362acdf42915a4291af8b3e7f86c3fc661906d48bcfae0e5b26f47fbf15d5')
+
+package() {
+  install -Dm755 "gratui-v0.2.4-linux-arm64/gratui" "$pkgdir/usr/bin/gratui"
+  install -Dm644 "gratui-v0.2.4-linux-arm64/LICENSE" "$pkgdir/usr/share/licenses/gratui/LICENSE"
+  install -Dm644 "gratui-v0.2.4-linux-arm64/README.md" "$pkgdir/usr/share/doc/gratui/README.md"
+  rm -rf "$pkgdir/usr/src"
+}
