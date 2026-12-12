@@ -1,19 +1,19 @@
-pkgname=gratui
-pkgver=0.2.6
+pkgname=jitui
+pkgver=0.1.2
 pkgrel=1
-pkgdesc="Terminal UI for Gradle tasks"
+pkgdesc="Terminal UI for Jira issues"
 arch=(aarch64)
-url="https://github.com/pandalec/gratui"
+url="https://github.com/pandalec/jitui"
 license=(MIT)
 depends=(glibc)
 # binaries are already stripped in the release artifacts
 options=(!strip)
-source=("gratui-v0.2.6-linux-arm64.tar.gz")
-sha256sums=('5f9d5a0b990f49839cc705dc217f5694b2e9e74883279588eefb07fd6505a266')
+source=("jitui-v0.1.2-linux-arm64.tar.gz")
+sha256sums=('1c30d11301abe45dd4d06f17b8c18e5cc4e748c9301e8e2565ae36b9cc9fbd7d')
 
 package() {
-  install -Dm755 "gratui-v0.2.6-linux-arm64/gratui" "$pkgdir/usr/bin/gratui"
-  install -Dm644 "gratui-v0.2.6-linux-arm64/LICENSE" "$pkgdir/usr/share/licenses/gratui/LICENSE"
-  install -Dm644 "gratui-v0.2.6-linux-arm64/README.md" "$pkgdir/usr/share/doc/gratui/README.md"
+  install -Dm755 "jitui-v0.1.2-linux-arm64/jitui" "$pkgdir/usr/bin/jitui"
+  install -Dm644 "jitui-v0.1.2-linux-arm64/LICENSE" "$pkgdir/usr/share/licenses/jitui/LICENSE"
+  install -Dm644 "jitui-v0.1.2-linux-arm64/README.md" "$pkgdir/usr/share/doc/jitui/README.md"
   rm -rf "$pkgdir/usr/src"
 }
