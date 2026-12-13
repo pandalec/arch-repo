@@ -1,5 +1,5 @@
 pkgname=den
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Durable session environments for niri"
 arch=(aarch64)
@@ -7,13 +7,13 @@ url="https://github.com/pandalec/den"
 license=(MIT)
 depends=(glibc)
 options=(!strip)
-source=("den-v0.1.0-linux-arm64.tar.gz")
-sha256sums=('28bf824a8db8b312b7c9cbb7531cf797df7127b3839e0e077ec2c9108685ff75')
+source=("den-v0.1.1-linux-arm64.tar.gz")
+sha256sums=('9a2c8def4da2a9f17e8751ba92fd5c6fce036e5bb49a586ea31718096c8d4414')
 
 package() {
-  install -Dm755 "den-v0.1.0-linux-arm64/den" "$pkgdir/usr/bin/den"
-  install -Dm755 "den-v0.1.0-linux-arm64/dend" "$pkgdir/usr/bin/dend"
-  install -Dm644 "den-v0.1.0-linux-arm64/LICENSE" "$pkgdir/usr/share/licenses/den/LICENSE"
-  install -Dm644 "den-v0.1.0-linux-arm64/README.md" "$pkgdir/usr/share/doc/den/README.md"
+  install -Dm755 "den-v0.1.1-linux-arm64/den" "$pkgdir/usr/bin/den"
+  install -Dm755 "den-v0.1.1-linux-arm64/dend" "$pkgdir/usr/bin/dend"
+  install -Dm644 "den-v0.1.1-linux-arm64/LICENSE" "$pkgdir/usr/share/licenses/den/LICENSE"
+  install -Dm644 "den-v0.1.1-linux-arm64/README.md" "$pkgdir/usr/share/doc/den/README.md"
   rm -rf "$pkgdir/usr/src"
 }
