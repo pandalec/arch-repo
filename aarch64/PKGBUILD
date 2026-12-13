@@ -1,19 +1,19 @@
-pkgname=jitui
-pkgver=0.1.2
+pkgname=den
+pkgver=0.1.0
 pkgrel=1
-pkgdesc="Terminal UI for Jira issues"
+pkgdesc="Durable session environments for niri"
 arch=(aarch64)
-url="https://github.com/pandalec/jitui"
+url="https://github.com/pandalec/den"
 license=(MIT)
 depends=(glibc)
-# binaries are already stripped in the release artifacts
 options=(!strip)
-source=("jitui-v0.1.2-linux-arm64.tar.gz")
-sha256sums=('1c30d11301abe45dd4d06f17b8c18e5cc4e748c9301e8e2565ae36b9cc9fbd7d')
+source=("den-v0.1.0-linux-arm64.tar.gz")
+sha256sums=('28bf824a8db8b312b7c9cbb7531cf797df7127b3839e0e077ec2c9108685ff75')
 
 package() {
-  install -Dm755 "jitui-v0.1.2-linux-arm64/jitui" "$pkgdir/usr/bin/jitui"
-  install -Dm644 "jitui-v0.1.2-linux-arm64/LICENSE" "$pkgdir/usr/share/licenses/jitui/LICENSE"
-  install -Dm644 "jitui-v0.1.2-linux-arm64/README.md" "$pkgdir/usr/share/doc/jitui/README.md"
+  install -Dm755 "den-v0.1.0-linux-arm64/den" "$pkgdir/usr/bin/den"
+  install -Dm755 "den-v0.1.0-linux-arm64/dend" "$pkgdir/usr/bin/dend"
+  install -Dm644 "den-v0.1.0-linux-arm64/LICENSE" "$pkgdir/usr/share/licenses/den/LICENSE"
+  install -Dm644 "den-v0.1.0-linux-arm64/README.md" "$pkgdir/usr/share/doc/den/README.md"
   rm -rf "$pkgdir/usr/src"
 }
