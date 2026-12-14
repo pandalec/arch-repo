@@ -1,5 +1,5 @@
 pkgname=den
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="Durable session environments for niri"
 arch=(x86_64)
@@ -12,13 +12,13 @@ depends=(glibc zmx niri ghostty glib2)
 optdepends=('openssh: remote hosts (den host add, den ssh)'
             'fzf: interactive picker (den pick)')
 options=(!strip)
-source=("den-v0.2.0-linux-amd64.tar.gz")
-sha256sums=('d3c204597ad3fc3f38d04cae253239687704b800671c0acd746c0015398d872f')
+source=("den-v0.2.1-linux-amd64.tar.gz")
+sha256sums=('a0ffbc4b6c08ee1a86e983d221a8eb434d8e4a4d21b50a0bd459c859693d6918')
 
 package() {
-  install -Dm755 "den-v0.2.0-linux-amd64/den" "$pkgdir/usr/bin/den"
-  install -Dm755 "den-v0.2.0-linux-amd64/dend" "$pkgdir/usr/bin/dend"
-  install -Dm644 "den-v0.2.0-linux-amd64/LICENSE" "$pkgdir/usr/share/licenses/den/LICENSE"
-  install -Dm644 "den-v0.2.0-linux-amd64/README.md" "$pkgdir/usr/share/doc/den/README.md"
+  install -Dm755 "den-v0.2.1-linux-amd64/den" "$pkgdir/usr/bin/den"
+  install -Dm755 "den-v0.2.1-linux-amd64/dend" "$pkgdir/usr/bin/dend"
+  install -Dm644 "den-v0.2.1-linux-amd64/LICENSE" "$pkgdir/usr/share/licenses/den/LICENSE"
+  install -Dm644 "den-v0.2.1-linux-amd64/README.md" "$pkgdir/usr/share/doc/den/README.md"
   rm -rf "$pkgdir/usr/src"
 }
