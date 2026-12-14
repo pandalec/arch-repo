@@ -1,19 +1,24 @@
 pkgname=den
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Durable session environments for niri"
 arch=(x86_64)
 url="https://github.com/pandalec/den"
-license=(MIT)
-depends=(glibc)
+license=(GPL-3.0-or-later)
+# Runtime tools den drives: zmx (sessions), niri (the only compositor
+# backend), ghostty (terminal), gdbus from glib2 (present-surface).
+# zmx comes from the AUR (zmx-bin provides it).
+depends=(glibc zmx niri ghostty glib2)
+optdepends=('openssh: remote hosts (den host add, den ssh)'
+            'fzf: interactive picker (den pick)')
 options=(!strip)
-source=("den-v0.1.1-linux-amd64.tar.gz")
-sha256sums=('002e7dfd74fa8cdd9549cd7e4dfe68c1e733ca97aa2b0102c886b5f57432c98c')
+source=("den-v0.2.0-linux-amd64.tar.gz")
+sha256sums=('d3c204597ad3fc3f38d04cae253239687704b800671c0acd746c0015398d872f')
 
 package() {
-  install -Dm755 "den-v0.1.1-linux-amd64/den" "$pkgdir/usr/bin/den"
-  install -Dm755 "den-v0.1.1-linux-amd64/dend" "$pkgdir/usr/bin/dend"
-  install -Dm644 "den-v0.1.1-linux-amd64/LICENSE" "$pkgdir/usr/share/licenses/den/LICENSE"
-  install -Dm644 "den-v0.1.1-linux-amd64/README.md" "$pkgdir/usr/share/doc/den/README.md"
+  install -Dm755 "den-v0.2.0-linux-amd64/den" "$pkgdir/usr/bin/den"
+  install -Dm755 "den-v0.2.0-linux-amd64/dend" "$pkgdir/usr/bin/dend"
+  install -Dm644 "den-v0.2.0-linux-amd64/LICENSE" "$pkgdir/usr/share/licenses/den/LICENSE"
+  install -Dm644 "den-v0.2.0-linux-amd64/README.md" "$pkgdir/usr/share/doc/den/README.md"
   rm -rf "$pkgdir/usr/src"
 }
