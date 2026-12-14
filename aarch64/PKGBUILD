@@ -1,5 +1,5 @@
 pkgname=den
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc="Durable session environments for niri"
 arch=(aarch64)
@@ -12,13 +12,13 @@ depends=(glibc zmx niri ghostty glib2)
 optdepends=('openssh: remote hosts (den host add, den ssh)'
             'fzf: interactive picker (den pick)')
 options=(!strip)
-source=("den-v0.3.0-linux-arm64.tar.gz")
-sha256sums=('687cee9d356b260dbbd7568b25e2884b3692467ead225334aa1eac778f16886f')
+source=("den-v0.3.1-linux-arm64.tar.gz")
+sha256sums=('73f0ce903b3265546511908871c765ec2ff5d5817b0a02786a95bfbf6632b934')
 
 package() {
-  install -Dm755 "den-v0.3.0-linux-arm64/den" "$pkgdir/usr/bin/den"
-  install -Dm755 "den-v0.3.0-linux-arm64/dend" "$pkgdir/usr/bin/dend"
-  install -Dm644 "den-v0.3.0-linux-arm64/LICENSE" "$pkgdir/usr/share/licenses/den/LICENSE"
-  install -Dm644 "den-v0.3.0-linux-arm64/README.md" "$pkgdir/usr/share/doc/den/README.md"
+  install -Dm755 "den-v0.3.1-linux-arm64/den" "$pkgdir/usr/bin/den"
+  install -Dm755 "den-v0.3.1-linux-arm64/dend" "$pkgdir/usr/bin/dend"
+  install -Dm644 "den-v0.3.1-linux-arm64/LICENSE" "$pkgdir/usr/share/licenses/den/LICENSE"
+  install -Dm644 "den-v0.3.1-linux-arm64/README.md" "$pkgdir/usr/share/doc/den/README.md"
   rm -rf "$pkgdir/usr/src"
 }
