@@ -14,7 +14,7 @@ optdepends=('openssh: remote hosts (den host add, den ssh)'
 options=(!strip)
 install=den.install
 source=("den-v0.8.0-linux-arm64.tar.gz")
-sha256sums=('e346eb9b21a55a0f0a54e6c30fbf2e381734c5de0bea133b30192c02f8cad185')
+sha256sums=('d520ce7fad6bd016e125558e9ba079eea48ddc037bca2b7547d69d931b58931f')
 
 package() {
   install -Dm755 "den-v0.8.0-linux-arm64/den" "$pkgdir/usr/bin/den"
