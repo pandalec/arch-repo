@@ -1,5 +1,5 @@
 pkgname=den
-pkgver=0.10.9
+pkgver=0.10.10
 pkgrel=1
 pkgdesc="Durable session environments for niri"
 arch=(x86_64)
@@ -13,15 +13,15 @@ optdepends=('openssh: remote hosts (den host add, den ssh)'
             'fzf: interactive picker (den pick)')
 options=(!strip)
 install=den.install
-source=("den-v0.10.9-linux-amd64.tar.gz")
-sha256sums=('1bd8bbfa99340db02474b47dd0b402a2ccfcd6b53c508f31b263b1aa4c086ee8')
+source=("den-v0.10.10-linux-amd64.tar.gz")
+sha256sums=('151437cc6570271fca4ab3cd9b369e8f4c0af2a1b48f850d5582aae2f32e8ebe')
 
 package() {
-  install -Dm755 "den-v0.10.9-linux-amd64/den" "$pkgdir/usr/bin/den"
-  install -Dm755 "den-v0.10.9-linux-amd64/dend" "$pkgdir/usr/bin/dend"
-  install -Dm644 "den-v0.10.9-linux-amd64/den.bash" "$pkgdir/usr/share/bash-completion/completions/den"
-  install -Dm644 "den-v0.10.9-linux-amd64/den.fish" "$pkgdir/usr/share/fish/vendor_completions.d/den.fish"
-  install -Dm644 "den-v0.10.9-linux-amd64/LICENSE" "$pkgdir/usr/share/licenses/den/LICENSE"
-  install -Dm644 "den-v0.10.9-linux-amd64/README.md" "$pkgdir/usr/share/doc/den/README.md"
+  install -Dm755 "den-v0.10.10-linux-amd64/den" "$pkgdir/usr/bin/den"
+  install -Dm755 "den-v0.10.10-linux-amd64/dend" "$pkgdir/usr/bin/dend"
+  install -Dm644 "den-v0.10.10-linux-amd64/den.bash" "$pkgdir/usr/share/bash-completion/completions/den"
+  install -Dm644 "den-v0.10.10-linux-amd64/den.fish" "$pkgdir/usr/share/fish/vendor_completions.d/den.fish"
+  install -Dm644 "den-v0.10.10-linux-amd64/LICENSE" "$pkgdir/usr/share/licenses/den/LICENSE"
+  install -Dm644 "den-v0.10.10-linux-amd64/README.md" "$pkgdir/usr/share/doc/den/README.md"
   rm -rf "$pkgdir/usr/src"
 }
